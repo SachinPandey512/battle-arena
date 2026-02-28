@@ -1,0 +1,142 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: white;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* Glass container */
+.game-container {
+  padding: 20px;
+}
+
+/* Premium HUD */
+.hud {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 25px;
+  margin-bottom: 20px;
+  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.hud div {
+  font-weight: 500;
+  font-size: 16px;
+}
+
+/* Game Board */
+.board {
+  position: relative;
+  width: 90vw;
+  height: 65vh;
+  margin: auto;
+  border-radius: 20px;
+  backdrop-filter: blur(15px);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+
+/* Target */
+.target {
+  position: absolute;
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+  animation: pop 0.2s ease;
+}
+
+.target:hover {
+  transform: scale(1.15);
+}
+
+/* Green target */
+.target:not(.fake) {
+  background: radial-gradient(circle, #00ff99, #00cc66);
+  box-shadow: 0 0 20px #00ff99;
+}
+
+/* Red fake target */
+.target.fake {
+  background: radial-gradient(circle, #ff3b3b, #cc0000);
+  box-shadow: 0 0 20px #ff3b3b;
+}
+
+@keyframes pop {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+/* Screens */
+.start-screen,
+.gameover {
+  text-align: center;
+  margin-top: 15vh;
+}
+
+.start-screen h1,
+.gameover h1 {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+button {
+  padding: 12px 25px;
+  margin: 10px;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  color: white;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 15px #00c6ff;
+}
+
+.hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 30px;
+  margin-bottom: 20px;
+  border-radius: 20px;
+  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+
+.hud-item {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  text-align: center;
+}
+
+.hud-item strong {
+  font-size: 18px;
+  margin-top: 3px;
+}
+
+.mode {
+  padding: 6px 14px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #ff9800, #ff5722);
+  font-weight: bold;
+  font-size: 13px;
+}
